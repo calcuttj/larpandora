@@ -287,7 +287,7 @@ namespace ShowerRecoTools {
       }
 
       //If the direction is too much into the wire plane then the shaping amplifer cuts the charge. Lets remove these events.
-      double velocity = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+      double velocity = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
       double distance_in_x = TrajDirection.X() * (wirepitch / TrajDirection.Dot(PlaneDirection));
       double time_taken = std::abs(distance_in_x / velocity);
 
@@ -319,7 +319,7 @@ namespace ShowerRecoTools {
       dQdx /= trackpitch;
 
       //Calculate the dEdx
-      double localEField = detProp.Efield();
+      double localEField = detProp.PerPlaneEfield();
       if (fSCECorrectEField) {
         localEField = IShowerTool::GetLArPandoraShowerAlg().SCECorrectEField(localEField, pos);
       }
